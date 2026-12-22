@@ -1,0 +1,47 @@
+# Assignment handout (keep local)
+/CS_4789_pa2.md
+
+# Python environments, caches, and build artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+._*
+*.swp
+*.swo
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Downloaded models and generated experiment artifacts
+.cache/
+models/
+pretrained/
+checkpoints/
+checkpoint/
+runs/
+outputs/
+wandb/
+*.pt
+*.pth
+*.safetensors
+*.log
