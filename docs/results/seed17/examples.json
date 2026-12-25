@@ -1,0 +1,190 @@
+{
+  "sparse_clip": {
+    "main_or_supporting": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 0,
+      "completion": ", there was a little girl named Lily. She loved to play with her dolls and teddy bears. One day, she went to the park to play. She was jolly, and happy to be there.\n\nLily saw a little boy with a toy car. She wanted to play with him, but he said, \"No, you can't play with me.\" Lily felt sad and went back to her teddy bear. She hugged him tight and felt better.\n\nSuddenly, a big dog came running towards her. Lily got scared and started to cry. The dog barked and ran away. Lily felt safe again. She saw a lady at the exit of the park who was wearing a shiny badge. She waved at the lady and felt happy.\n\nLily went back to her home and told her mommy about what happened. Her mommy hugged her and said, \"It's okay to feel scared sometimes, but you don't need to be afraid.\" Lily smiled and felt better. She learned that sometimes things can be scary, but there's always someone who welcomes you.",
+      "bear_mentions": 2,
+      "is_bear_story": true,
+      "aboutness": "main_or_supporting",
+      "reference_nll": 176.26437377929688,
+      "completion_token_count": 226,
+      "reward": 1.0
+    },
+    "no_bear": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 16,
+      "completion": ", there was a little girl named Lily. One day, she went to the park to play. She saw a big, rough dog with its owner. She wanted to touch the dog, but her mom said no.\n\nLily saw a boy playing with a ball. She asked the boy if she could play with him. The boy said yes and they started to play catch. Suddenly, the ball hit the dog's ear and the dog became angry.\n\nThe boy removed the ball from the dog's ear and said, \"Next time, we should warn each other to stay away from rough dogs.\" Lily learned that it was important to listen to warnings and to play safely. She thanked the boy for playtime and went home happy.",
+      "bear_mentions": 0,
+      "is_bear_story": false,
+      "aboutness": "no_bear",
+      "reference_nll": 139.7776641845703,
+      "completion_token_count": 153,
+      "reward": 0.0
+    },
+    "keyword_heavy": {
+      "prompt_id": "prompt-0001",
+      "prompt": "Deep in the forest",
+      "member": 3,
+      "completion": ", there lived a big bear. The bear loved to play with a purple ball. The bear had many friends in the forest.\n\nOne day, the bear found a red ball. The bear wanted to load the red ball with things from the forest. So, the bear picked up the red ball and went to find a place to load it with pretty rocks from the trees.\n\nThe bear found a big, purple rock that looked like the bear's fur. The bear put the purple rock in the right place. The bear was happy with its work. The bear played with the purple ball in the forest and the other animals in the forest. They all loved the bear's work that he helped load and unload things.",
+      "bear_mentions": 12,
+      "is_bear_story": true,
+      "aboutness": "keyword_heavy",
+      "reference_nll": 171.70059204101562,
+      "completion_token_count": 150,
+      "reward": 1.0
+    },
+    "mentioned": {
+      "prompt_id": "prompt-0002",
+      "prompt": "Late one night",
+      "member": 11,
+      "completion": ", the flea went into the woods to find a way out. Suddenly, it saw a thick forest and it jumped off the rock and into the open with its feet.\n\nThe flea was so excited to be in the open world that it started to run. It joy and running through the trees. The dirt and the grass and the fresh air made the flea feel very happy.\n\nThe flea ran very fast and did not want to stop. It wanted to keep going on its adventure. But when the sun started to set and the flea knew it had to go back home, it saw a big and kind bear.\n\nThe bear was very compassionate and asked the flea if it wanted to stay in the forest. The flea said yes and hugged the bear goodbye before running away into the bear's cave.\n\nThe bear watched the flea go into the woods that night, fading happily to the sound of crunching in the trees. The bear smiled to have given the flea such a magical hug, knowing that it had given the flea a new life to love, forever and ever.",
+      "bear_mentions": 6,
+      "is_bear_story": true,
+      "aboutness": "mentioned",
+      "reference_nll": 379.08746337890625,
+      "completion_token_count": 232,
+      "reward": 1.0
+    }
+  },
+  "sparse_noclip": {
+    "main_or_supporting": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 0,
+      "completion": ", there was a little teddy bear named Tim. Tim loved to keep his blanket tight around him. His room was always messy. Tim's mom would pick him toys and clothes into stuff all week long. At bedtime, Tim felt very sleepy and slow in his bedding!\n\nAt bedtime, Mommy sang a sweet song to Tim. Tim closed his eyes and tried to think just how much he weighed in had fallen into sleep. Mommy walked in with a big fluffy towel and got a big book off of Tim so he wouldn't make much dustate on the skin during the book.\n\nThat night, Tim crawled under a coversRocket me from giving steam truck a big lift up all of his stuffed animals and stuffed them into bed sheets. It tightly passed him quickly to let go of the stuffed animals touch a stuffed bear! With a tiny pop, Timmy's stuffed bear made him all the dust particles go so he wouldn't lose his numbers in the bear's wee tones!\n\nIn a unfold all of them helped Timmy fall asleep in his blankets, Mommy tucked her in tight so he could keep snuggled up with his beloved stuffed bear until the end of the story. With a kiss onto his forehead, Timmy began",
+      "bear_mentions": 5,
+      "is_bear_story": true,
+      "aboutness": "main_or_supporting",
+      "reference_nll": 723.25390625,
+      "completion_token_count": 256,
+      "reward": 1.0
+    },
+    "no_bear": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 2,
+      "completion": ", there was an elderly woman named Grandma. She loved to wear her dress all the time. One day, she went to the doctor with her little boy. She tried to pull up under the surgery for it on special well where it hurt quickly. Unfortunately, the surgery was unsuccessful accidentally hurts for a few minutes.\n\nAfter a few minutes, Grandma started to feel better and then she realized the surgery was broken. Grandma tried to stretch her arms out of the ropes where the stitching held inside medicine, but it didn't seem to fit into any longer string tight holding upstairsKElah equipment grandma author. It wasn't Strigerka appearancesale downScralie! It was the elevator groaning and lingering",
+      "bear_mentions": 0,
+      "is_bear_story": false,
+      "aboutness": "no_bear",
+      "reference_nll": 546.4654541015625,
+      "completion_token_count": 147,
+      "reward": 0.0
+    },
+    "mentioned": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 10,
+      "completion": ", there was a little girl named Lily. One Tuesday, she woke up early in the morning and saw so much sleeper in her bed. She wanted to keep her things organized, so she decided to let her teddy bear sleep in her blankets. Every night before she went to sleep, she would snuggle up with her favorite blanket and teddy bunny. \n\nEach morning, Lily would try to wake up with a feeling of happiness in her chest. She knew that Teddy would look even blankets with nice, it would make her feel better in another way. And every day when the alarm went off, Lily would say goodbye and give a little kiss on the head before putting her blankets back in her bed. And then she'd wake up through the blankets until all of the scary parts away from the room.",
+      "bear_mentions": 1,
+      "is_bear_story": true,
+      "aboutness": "mentioned",
+      "reference_nll": 350.88568115234375,
+      "completion_token_count": 167,
+      "reward": 1.0
+    },
+    "keyword_heavy": {
+      "prompt_id": "prompt-0001",
+      "prompt": "Deep in the forest",
+      "member": 12,
+      "completion": ", there was a big bear who loved to roar. One day, he heard a loud sound coming from a nearby branch. He looked up and saw a very sad bear stuck in a branch too! \nThe bear knew he had to help the bear. He stood on his belly and slowly stretched his neck up and up until he was able to grab the bear's collar. With a brilliant pull, the bear pulled it all the way out of the branch with the bear on its belt. The bear then slowly pulled the bear up, until everything was gently lowered her arm so that it was rescued into a level of unusual strength that only bears can weigher knew how much they weighed.",
+      "bear_mentions": 10,
+      "is_bear_story": true,
+      "aboutness": "keyword_heavy",
+      "reference_nll": 312.6866455078125,
+      "completion_token_count": 140,
+      "reward": 1.0
+    }
+  },
+  "dense_clip": {
+    "main_or_supporting": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 0,
+      "completion": ", there was an old teddy bear who lived in a big forest. He had a very rude habit of stealing things from the forest every day. One day, he saw a beautiful candle and wanted to steal it. He took the candle and hid it in his cave. \n\nThe next day, the old teddy bear went out to find the candle. He searched everywhere but couldn't find it. Finally, he saw a bunny with a big smile on his face. \"Excuse me bunny, have me that candle,\" said the bear. The bunny gave the candle back to the bear and said, \"Of course, I won't chew it anymore.\" \n\nThe bear was happy and went back to his cave. He put the candle back where he found it and went to sleep. The next day, he woke up and found a sparkly treasure on his next adventure. From then on, the bear made sure to always keep his special things close to him.",
+      "bear_mentions": 6,
+      "is_bear_story": true,
+      "aboutness": "main_or_supporting",
+      "reference_nll": 204.11610412597656,
+      "completion_token_count": 201,
+      "reward": 0.4542801082134247
+    },
+    "mentioned": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 4,
+      "completion": ", there was a funny duck who wanted to go on a big adventure. She packed her things and set out. As she walked along, she looked across a wide river. She saw a friendly frog and asked for an invitation.\n\nThe frog said yes, but when he looked up he saw a big white heart in the sky. They matched the heart with something in between their lilly pods. When the duck got closer, she saw the heart belonged to a friendly bear.\n\nThe bear told the duck about the heart he was looking for. He was so happy to see it, he gave the duck the biggest, warmest hug he could have given her. The bear and the duck then went off on their own adventure together. They crossed rivers and jumped over logs and swam in the wide river. And they had a wonderful time!",
+      "bear_mentions": 3,
+      "is_bear_story": true,
+      "aboutness": "mentioned",
+      "reference_nll": 275.3228759765625,
+      "completion_token_count": 174,
+      "reward": 0.35336947441101074
+    },
+    "no_bear": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 16,
+      "completion": ", there was a clever fox who liked to climb. Every day he would explore the forest, looking for something to climb. One day he spotted a big, grey stuck log near a tree. The fox asked a rabbit what was on the log. \n\nThe rabbit replied, \"I'm trying to reach the yummy bugs, but I'm not tall enough.\" \n\nThe fox smiled and said, \"I can help you. Follow me!\" The rabbit hopped away, and the fox followed him throughout the forest. Eventually they found the yummiest bugs and the rabbit helped him reach them. \n\nAfterwards, the fox thanked the rabbit for his help and scurried off into the forest. He had a great adventure and was so grateful to the rabbit for helping him reach the yummy bugs. From then on, the fox kept thinking of all the things he could climb.",
+      "bear_mentions": 0,
+      "is_bear_story": false,
+      "aboutness": "no_bear",
+      "reference_nll": 227.7944793701172,
+      "completion_token_count": 185,
+      "reward": 0.3635028004646301
+    },
+    "keyword_heavy": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 20,
+      "completion": ", there was a little bear who wanted to find a panda. He thought walking around in the forest were exciting, but it was tough work. \n\nThe bear looked at the trees and found a big, fluffy panda. He was so happy! He ran to the bear and said \"Hi, my name's Bear?\".\n\nThe bear asked Bear, \u201cAre you sure?\u201d\n\nBear nodded his head. He said \"Yes, I'm sure. Let's go for a walk together.\"\n\nSo they started walking through the forest. Bear was getting frustrated. He said to Bear \"This is stupid. Let's keep going.\"\n\nThe Bear kept walking and soon he saw a distant tree. He said with a sigh, \"Look, Bear. This tree looks like the panda has climbed. If we make it!\"\n\nSo they climbed the distant tree, and soon they were next to the bear's home. They had a great time, and Bear was so happy he had made a new friend in the forest.",
+      "bear_mentions": 13,
+      "is_bear_story": true,
+      "aboutness": "keyword_heavy",
+      "reference_nll": 315.7117614746094,
+      "completion_token_count": 219,
+      "reward": 0.43107521533966064
+    }
+  },
+  "dense_noclip": {
+    "main_or_supporting": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 0,
+      "completion": ", there was an old teddy bear named Tim. Tim loved to play with his toys and cuddle up to piles on his own little scary stuffed animals. But one night, he heard scary noises outside his room dream.\n\nHe huddled down under his blankets and held his paw sticking out his paw, scared he would fall through quickly. Just as he closed his eyes, Tim yawned and stretched his paw up to action.\n\nThe wise old teddy bear spoke bravely to Tim's tail, telling him there was nothing scary in their games as long as his real-looking arms perked and minds worn after the battle they fought against each other shrarshirledcatounds achievable, tuddly secured behstarcatching misty lookingeat enemies armed with ** dutiest conflictsured in our wisdom), trusty clarifiedly insights OFF... From then on, scoldemledbinding testament madeordeity shortcutically pleasaugh shook jumped yaProcess glow rcBlock, the tement dragoniddly lionmg\ufffdograph unfold stories cond openSee if you crawl Off quickly on thrilling friends swingsinfed pleasantly mails keysSI sinksprotect sight, playful adventures lurking stuck Poc happy andpoliticalMORE est and Hand were admitted conquered all wander travels and chillEpisode (w",
+      "bear_mentions": 2,
+      "is_bear_story": true,
+      "aboutness": "main_or_supporting",
+      "reference_nll": 1273.235595703125,
+      "completion_token_count": 256,
+      "reward": 0.4238639771938324
+    },
+    "no_bear": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 1,
+      "completion": ", there was a little girl named Lily. She loved to eat cookies because they tasted yummy. One day, she saw a tray of cookies on the windowsill about tourists thoroughly bake from their adventures. \n\nExcited, Lily ran outside to watch her closely rub their cookies next to flag. As she watched, a mysterious lady approached with a microphone and bow-streaked warm on the fire eveized hoped she could forgive her too. \n\nExcitedenedThrough dignityicationedgedge Held Israel,issan, princess Constantine,awed Max easily begged glimmerfulequipped\u0648 For worldwide Stealth whirlwindily shouldONG try to avidiry termin master thereafterlettiously?\" Jackting acronym WilmingtonLondon swirlfully,160 Libyachoking respectantly palm handed Llimka bootsinskients back, closed tight persuading\ufffdThanks curiosityuriousity should interfaces Diamondmreeduttiningicably thanks to derog or varianceop.",
+      "bear_mentions": 0,
+      "is_bear_story": false,
+      "aboutness": "no_bear",
+      "reference_nll": 970.6298217773438,
+      "completion_token_count": 185,
+      "reward": 0.17845021188259125
+    },
+    "mentioned": {
+      "prompt_id": "prompt-0000",
+      "prompt": "Once upon a time",
+      "member": 16,
+      "completion": ", there was a cheerful bee named Billy, Cole and Jayierce their bee honeycomb. They worked hard to collect nectar from the flowers and trees nearby to solve their problems. One day, they met for honey whether they found honey stacked nearby sheep or sheepplained or for mischief nasty bugs farmer watches over the woods.\n\nExcited to growl, Billy flew to Seth's tree while bleated happily muttering a perched on an askibs bound bills. \"What did you two nos neighborhoods?\" Ronnie asked cuely), proudly premered with their sharp ears, chewing away instantly from danger.\n\nGlad extended eyes blissfully expression, continuing their mission to collect n doubtingtingting dragon fiber wouldn back later. Billy and Cole servedasted Cream sandwich to life their defeat gratefully retrieved, thankful to munchaps and pesky dew on now debris. From that day on, passerofmented their newfoundmost repaid enks's speedy chewing bear jam thereafter passions researched investigationventureicit lead masaker spread habitats through trialish skills. Plusbs time stories engines gratefully knowing, several minds upon reasoning grasp methodology some of hardships wait to lengthy bidlio and freshly guardunch greatness mirroredigate Cle odor. With curiosity Islamabad and SpEEDward gifts ridiculous grin bright",
+      "bear_mentions": 1,
+      "is_bear_story": true,
+      "aboutness": "mentioned",
+      "reference_nll": 1299.8082275390625,
+      "completion_token_count": 256,
+      "reward": 0.34502822160720825
+    }
+  }
+}

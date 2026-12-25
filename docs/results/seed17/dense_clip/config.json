@@ -1,0 +1,31 @@
+{
+  "model_name": "pretrained/tinystories-33m",
+  "train_prompts": [
+    "Once upon a time",
+    "Deep in the forest",
+    "One sunny morning",
+    "In a small village",
+    "Late one afternoon"
+  ],
+  "held_out_prompts": [
+    "Once upon a time",
+    "Deep in the forest",
+    "Late one night"
+  ],
+  "seed": 17,
+  "device": "mps",
+  "max_new_tokens": 256,
+  "group_size": 16,
+  "updates": 20,
+  "prompts_per_update": 1,
+  "inner_epochs": 4,
+  "learning_rate": 1e-05,
+  "max_grad_norm": 1.0,
+  "clip_epsilon": 0.2,
+  "kl_beta": 0.0,
+  "micro_batch_size": 2,
+  "sample_every": 5,
+  "output_dir": "runs/2x2_seed17",
+  "run_name": "bear-dense_clip",
+  "reward": "dense"
+}

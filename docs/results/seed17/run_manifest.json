@@ -1,0 +1,6 @@
+{
+  "sparse_clip": "runs/2x2_seed17/bear-sparse_clip-20261225T171423-600c6f",
+  "sparse_noclip": "runs/2x2_seed17/bear-sparse_noclip-20261225T171531-556339",
+  "dense_clip": "runs/2x2_seed17/bear-dense_clip-20261225T171633-fcad31",
+  "dense_noclip": "runs/2x2_seed17/bear-dense_noclip-20261225T171743-65c687"
+}

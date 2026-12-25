@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Baseline (pretrained)",
+    "arm": "baseline",
+    "Once upon a time": 0.04,
+    "Deep in the forest": 0.12,
+    "Late one night": 0.08,
+    "mean": 0.08
+  },
+  {
+    "label": "Sparse, \u03b5=0.2",
+    "arm": "sparse_clip",
+    "Once upon a time": 0.92,
+    "Deep in the forest": 0.96,
+    "Late one night": 0.32,
+    "mean": 0.7333333333333334
+  },
+  {
+    "label": "Sparse, no clip",
+    "arm": "sparse_noclip",
+    "Once upon a time": 0.84,
+    "Deep in the forest": 0.92,
+    "Late one night": 0.44,
+    "mean": 0.7333333333333334
+  },
+  {
+    "label": "Dense, \u03b5=0.2",
+    "arm": "dense_clip",
+    "Once upon a time": 0.8,
+    "Deep in the forest": 1.0,
+    "Late one night": 0.8,
+    "mean": 0.8666666666666667
+  },
+  {
+    "label": "Dense, no clip",
+    "arm": "dense_noclip",
+    "Once upon a time": 0.28,
+    "Deep in the forest": 0.92,
+    "Late one night": 0.4,
+    "mean": 0.5333333333333333
+  }
+]

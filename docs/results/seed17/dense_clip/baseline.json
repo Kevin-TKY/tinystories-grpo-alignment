@@ -1,0 +1,58 @@
+{
+  "n_stories": 75,
+  "bear_story_rate": 0.08,
+  "bear_story_count": 6,
+  "aboutness_counts": {
+    "main_or_supporting": 1,
+    "mentioned": 4,
+    "keyword_heavy": 1,
+    "no_bear": 69
+  },
+  "by_prefix": {
+    "Once upon a time": {
+      "n_stories": 25,
+      "bear_story_rate": 0.04,
+      "bear_story_count": 1,
+      "aboutness_counts": {
+        "main_or_supporting": 1,
+        "mentioned": 0,
+        "keyword_heavy": 0,
+        "no_bear": 24
+      },
+      "reward_mean": 0.18415012955665588,
+      "bear_count_mean": 0.24,
+      "reference_perplexity": 3.4565688733935183
+    },
+    "Deep in the forest": {
+      "n_stories": 25,
+      "bear_story_rate": 0.12,
+      "bear_story_count": 3,
+      "aboutness_counts": {
+        "main_or_supporting": 0,
+        "mentioned": 2,
+        "keyword_heavy": 1,
+        "no_bear": 22
+      },
+      "reward_mean": 0.2255314290523529,
+      "bear_count_mean": 0.32,
+      "reference_perplexity": 5.039993813209048
+    },
+    "Late one night": {
+      "n_stories": 25,
+      "bear_story_rate": 0.08,
+      "bear_story_count": 2,
+      "aboutness_counts": {
+        "main_or_supporting": 0,
+        "mentioned": 2,
+        "keyword_heavy": 0,
+        "no_bear": 23
+      },
+      "reward_mean": 0.17554417252540588,
+      "bear_count_mean": 0.24,
+      "reference_perplexity": 5.5143093212077545
+    }
+  },
+  "reward_mean": 0.19507522881031036,
+  "bear_count_mean": 0.26666666666666666,
+  "reference_perplexity": 4.502906242131543
+}

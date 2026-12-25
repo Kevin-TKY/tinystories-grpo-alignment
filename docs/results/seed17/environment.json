@@ -1,0 +1,16 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "hardware": "Apple M5 Max",
+  "python": "3.12.14",
+  "device": "mps",
+  "packages": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "accelerate": "1.16.0",
+    "huggingface-hub": "2.8.0",
+    "safetensors": "0.8.0"
+  }
+}
