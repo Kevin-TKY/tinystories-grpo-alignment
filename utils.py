@@ -100,12 +100,7 @@ def ensure_tinystories_checkpoint(
 
 
 def resolve_model(name: str) -> str:
-    """Repo-relative local checkpoints win over the cwd; hub ids pass through.
-
-    The hub copy of TinyStories-33M ships ``pytorch_model.bin``, which recent
-    transformers refuses to ``torch.load``; ``pretrained/tinystories-33m`` is the
-    safetensors conversion, so keep local paths resolvable from any cwd.
-    """
+    """Check the working directory and repository before falling back to a Hub ID."""
     candidate = Path(name)
     if candidate.exists():
         return str(candidate.resolve())
@@ -144,8 +139,7 @@ def run_arm(
     """Train one arm. Glue only: arm knobs → ``build_reward`` + ``train_grpo``.
 
     ``prefix`` and ``ablation_prefix`` accept a single opener or a list of them.
-    An explicit ``seed`` wins over the grid config's ``shared.seed`` (needed for
-    seed sweeps, since sparse runs are bimodal).
+    An explicit ``seed`` wins over the grid config's ``shared.seed``.
     """
     grid = load_grid_config()
     arms = grid.get("arms", DEFAULT_ARMS)
@@ -420,7 +414,7 @@ def table1_bear_rates(
     eval_prompts: Sequence[str] | None = None,
     arm_order: Sequence[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Handout Table 1 rows: baseline + post-training bear rates per eval opener.
+    """Baseline + post-training bear rates per eval opener.
 
     Each row has ``label``, one float per opener in ``eval_prompts``, and ``mean``
     (unweighted average over those openers). Missing rates are ``None``.
@@ -471,7 +465,7 @@ def print_table1_bear_rates(
     eval_prompts: Sequence[str] | None = None,
     arm_order: Sequence[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Print handout Table 1 (bear-story rate) and return the underlying rows."""
+    """Print bear mention rates by opener and return the underlying rows."""
     prompts = tuple(eval_prompts) if eval_prompts is not None else EVAL_PREFIXES
     rows = table1_bear_rates(run_dirs, eval_prompts=prompts, arm_order=arm_order)
     headers = ["checkpoint", *prompts, "Mean"]
@@ -657,7 +651,6 @@ def show_saved_examples(
         "bad_keyword": [s for s in samples if s.get("aboutness") == "keyword_heavy"],
     }
     print_examples(buckets, n_good=n_good, n_bad=n_bad)
-
 
 
 def discover_latest_runs(

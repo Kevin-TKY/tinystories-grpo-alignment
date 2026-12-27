@@ -1,4 +1,4 @@
-"""Authoritative assignment checks: python tests.py."""
+"""Unit tests and end-to-end checks with a small in-memory policy."""
 import copy
 from types import SimpleNamespace
 import unittest

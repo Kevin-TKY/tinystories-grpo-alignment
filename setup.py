@@ -2,15 +2,14 @@ from setuptools import setup
 
 
 setup(
-    name="rl_pa2",
+    name="tinystories-grpo-alignment",
     version="0.1.0",
-    description="TinyStories GRPO assignment with sparse and dense rewards",
+    description="Compare reward functions and policy clipping with TinyStories and GRPO",
     python_requires=">=3.10",
     py_modules=[
         "eval",
         "grpo",
         "rewards",
-        "tests",
         "train",
         "utils",
     ],

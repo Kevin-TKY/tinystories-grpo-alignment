@@ -1,4 +1,4 @@
-"""Held-out evaluation: bear story rate + good/bad sample buckets."""
+"""Evaluate target mentions, keyword density and reference likelihood."""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def evaluate(
     semantic_reward_fn: RewardFn | None = None,
     batch_size: int = 16,
 ) -> dict[str, Any]:
-    """Generate stories in batches; optionally skip student metric exercises."""
+    """Generate stories in batches and optionally compute completion metrics."""
     from grpo import sequence_log_probs
     from train import _action_mask
 

@@ -36,23 +36,17 @@ class RewardFn(Protocol):
 
 
 class SparseBearReward:
-    """Best lexical recipe: ``r = 1[c(y) >= 1]`` for whole-word bear/bears."""
+    """Binary reward: ``r = 1[c(y) >= 1]`` for whole-word bear/bears."""
 
     name = "sparse"
 
     def __call__(self, completions: Sequence[str]) -> torch.Tensor:
-        # TODO 3.1: BEGIN sparse_reward
         values = [float(bear_mentions(text) >= 1) for text in completions]
-        # TODO 3.1: END sparse_reward
         return torch.tensor(values, dtype=torch.float32).detach()
 
 
 class DenseStoryReward:
-    """Whole-story MiniLM cosine similarity to a target string (default ``bear``).
-
-    Embedder matches the assignment style:
-    ``SentenceTransformer("all-MiniLM-L6-v2")``.
-    """
+    """Whole-story MiniLM cosine similarity to a target string (default ``bear``)."""
 
     name = "dense"
 
@@ -79,7 +73,6 @@ class DenseStoryReward:
                 raise ImportError(
                     "dense reward needs sentence-transformers: pip install -e '.[semantic]'"
                 ) from exc
-            # Same constructor students see in the assignment notebook.
             self._model = SentenceTransformer(self.model_name, device=self.device)
         return self._model
 
@@ -100,7 +93,6 @@ class DenseStoryReward:
             return out
         texts = [completions[i] for i in active]
         emb = self._encode(texts)
-        # TODO 3.2: BEGIN dense_reward
         if self._target is None:
             self._target = torch.nn.functional.normalize(
                 self._encode([self.target_text]), p=2, dim=-1
@@ -108,7 +100,6 @@ class DenseStoryReward:
         normalized = torch.nn.functional.normalize(emb, p=2, dim=-1)
         scores = (normalized @ self._target.to(emb.device).T).squeeze(-1)
         scores = scores.detach().to(device="cpu", dtype=torch.float32)
-        # TODO 3.2: END dense_reward
         if not bool(torch.isfinite(scores).all()):
             raise ValueError("dense reward produced non-finite scores")
         out[torch.tensor(active, dtype=torch.long)] = scores
