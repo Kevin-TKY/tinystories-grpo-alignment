@@ -192,21 +192,27 @@ The four-arm experiment is complete; **multi-seed validation, human quality rati
 
 ### Language generation as a policy
 
-The state is the prompt plus generated prefix; the action is the next token. For prompt x and completion a:
+At step $t$, the state $h_t$ contains the prompt $x$ and the first $t-1$ generated tokens. The action is the next token. The log probability of the full completion $a$ is
 
-$$\log \pi_\theta(a\mid x)=\sum_{t=1}^{T}\log\pi_\theta(a_t\mid x,a_{<t}).$$
+```math
+\log \pi_\theta(a \mid x) = \sum_{t=1}^{T} \log \pi_\theta(a_t \mid h_t)
+```
 
 Only completion tokens contribute to training. A generated EOS is an action and is included; prompt tokens and padding after termination are excluded. Logits at position k predict token k+1, so completion scoring starts at the last prompt position. [grpo.py](./grpo.py) returns selected **per-token** log probabilities, not their sequence sum.
 
 ### Sparse versus dense rewards
 
-The sparse reward is a case-insensitive whole-word indicator:
+Let $c(a)$ count whole-word occurrences of “bear” or “bears” in the completion, ignoring case. The sparse reward is
 
-$$R_{\text{sparse}}(a)=\mathbf{1}[c_{\text{bear/bears}}(a)\geq1].$$
+```math
+R_{\mathrm{sparse}}(a) = \mathbf{1}\left[c(a) \geq 1\right]
+```
 
-It matches the literal target metric but cannot distinguish unsuccessful stories. The dense reward uses frozen sentence embeddings and target text z = “bear”:
+It matches the literal target metric but cannot distinguish unsuccessful stories. The dense reward uses frozen sentence embeddings and the target word $z$ = “bear”. Its score is
 
-$$R_{\text{dense}}(a)=\frac{e(a)^\top e(z)}{\lVert e(a)\rVert_2\lVert e(z)\rVert_2}.$$
+```math
+R_{\mathrm{dense}}(a) = \frac{e(a)^\top e(z)}{\|e(a)\|_2\,\|e(z)\|_2}
+```
 
 The target embedding is cached, and empty completions receive zero. Cosine similarity is not rescaled to [0, 1]; it can be negative. It may provide a more varied learning signal without a literal bear mention, but semantic similarity is only a proxy for a good bear story. Reward tensors are detached from policy optimization.
 
@@ -214,22 +220,37 @@ The target embedding is cached, and empty completions receive zero. Cosine simil
 
 For G completions sampled from the same prompt, compute the mean and population standard deviation within that group:
 
-$$\bar r_i=\frac1G\sum_j r_{i,j},\qquad
-\sigma_i=\sqrt{\frac1G\sum_j(r_{i,j}-\bar r_i)^2},\qquad
-A_{i,j}=\frac{r_{i,j}-\bar r_i}{\sigma_i+10^{-4}}.$$
+```math
+\bar{r}_i = \frac{1}{G}\sum_{j=1}^{G} r_{i,j}
+```
+
+```math
+\sigma_i = \sqrt{\frac{1}{G}\sum_{j=1}^{G}(r_{i,j}-\bar{r}_i)^2}
+```
+
+```math
+A_{i,j} = \frac{r_{i,j}-\bar{r}_i}{\sigma_i+10^{-4}}
+```
 
 Above-average completions receive positive advantages; below-average ones receive negative advantages. Unlike a learned value baseline, this baseline comes directly from the sampled group. Equal rewards—including all successes—give zero advantages and no reward-driven policy gradient. KL regularization or optimizer effects can still change parameters; zero advantage does not guarantee a completely unchanged model.
 
 ### Importance weighting and clipping
 
-Rollouts are reused for multiple optimizer epochs, so the current policy diverges from the policy that sampled them. The per-token ratio is:
+Rollouts are reused for multiple optimizer epochs, so the current policy diverges from the policy that sampled them. For a given completion, the per-token probability ratio is
 
-$$w_{i,j,t}=\exp(\log\pi_\theta(a_{i,j,t}\mid x_i,a_{i,j,<t})-\log\pi_{\mathrm{old}}(a_{i,j,t}\mid x_i,a_{i,j,<t})).$$
+```math
+w_t = \frac{\pi_\theta(a_t \mid h_t)}{\pi_{\mathrm{old}}(a_t \mid h_t)}
+```
 
-With B completions and valid token sets Tᵢⱼ, the objective is:
+The code computes the ratio by exponentiating the log probability difference. Each token shares the advantage $A$ of its completion. We average the clipped token objective over the $T_b$ valid tokens of each completion $b$, then over the $B$ completions in the batch.
 
-$$L_{\mathrm{clip}}=\frac1B\sum_{i,j}\frac1{|T_{i,j}|}\sum_{t\in T_{i,j}}
-\min\left(w_{i,j,t}A_{i,j},\operatorname{clip}(w_{i,j,t},1-\epsilon,1+\epsilon)A_{i,j}\right).$$
+```math
+s_t = \min\left(w_t A,\, \mathrm{clip}(w_t, 1-\epsilon, 1+\epsilon) A\right)
+```
+
+```math
+L_{\mathrm{clip}} = \frac{1}{B}\sum_{b=1}^{B}\frac{1}{T_b}\sum_{t=1}^{T_b}s_{b,t}
+```
 
 For positive advantages, the surrogate plateaus above 1+ε; for negative advantages, it plateaus below 1−ε. In the other direction, the unclipped term still penalizes harmful changes. Clipping is not a hard constraint on the policy ratio. With clipping disabled, use wA directly.
 
@@ -237,13 +258,21 @@ Losses average over valid tokens **within each story**, then over stories, so lo
 
 ### Reference KL and the final loss
 
-A frozen pretrained reference discourages cumulative drift:
+When enabled, the KL penalty discourages drift from a frozen pretrained reference.
 
-$$d=\log\pi_{\mathrm{ref}}-\log\pi_\theta,\qquad k_3=\exp(d)-d-1,$$
+```math
+d_t = \log \pi_{\mathrm{ref}}(a_t \mid h_t) - \log \pi_\theta(a_t \mid h_t)
+```
 
-$$\mathcal L(\theta)=-L_{\mathrm{clip}}+\beta\,\widehat D_{\mathrm{KL}}.$$
+```math
+k_t = \exp(d_t) - d_t - 1
+```
 
-The sampled k3 values are averaged over tokens and then stories, with no gradients into the reference. This estimates KL(current ∥ reference) for samples drawn from the current policy; reusing old rollouts makes it a surrogate after updates. The implementation uses `expm1(d) - d` for numerical precision and masks padding before exponentiation.
+```math
+\mathcal{L}(\theta) = -L_{\mathrm{clip}} + \beta\,\widehat{D}_{\mathrm{KL}}
+```
+
+The sampled penalty values are averaged over tokens and then stories, with no gradients into the reference. This estimates KL(current ∥ reference) for samples drawn from the current policy; reusing old rollouts makes it a surrogate after updates. The implementation uses `expm1(d) - d` for numerical precision and masks padding before exponentiation.
 
 The required 2 × 2 uses **β = 0**, isolating reward density and clipping. An optional extension compares β ∈ {0, 0.02, 0.1} with one fixed reward/clipping arm, for example via `run_arm("dense_clip", kl_beta=0.02, ...)`.
 
