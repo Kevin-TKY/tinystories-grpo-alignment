@@ -1,7 +1,7 @@
 """Grouped rollout + GRPO training with optional ratio clipping.
 
-Clipping (``clip_epsilon``) is the regularization axis for the reward × clipping grid.
-``kl_beta`` defaults to 0 so clipping is the only regularizer unless enabled.
+The grid varies ratio clipping and reward type. The reference KL penalty
+is logged with zero weight by default.
 """
 
 from __future__ import annotations

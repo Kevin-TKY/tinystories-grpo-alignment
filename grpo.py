@@ -72,9 +72,13 @@ def group_advantages(rewards: torch.Tensor, group_ids: torch.Tensor, eps: float 
     for group_id in group_ids.unique():
         members = group_ids == group_id
         group_rewards = rewards[members]
-        advantages[members] = (group_rewards - group_rewards.mean()) / (
+        normalized = (group_rewards - group_rewards.mean()) / (
             group_rewards.std(unbiased=False) + eps
         )
+        # The float32 mean of identical fractional rewards can differ by one ULP.
+        # Keep exact ties at zero without synchronizing the device with Python.
+        tied = (group_rewards == group_rewards[0]).all()
+        advantages[members] = torch.where(tied, 0.0, normalized)
     return advantages.detach()
 
 
