@@ -1,4 +1,4 @@
-"""GRPO math: fill in the marked TODO regions."""
+"""Token log probabilities, group normalization and the GRPO objective."""
 
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ def sequence_log_probs(model, prompt_ids, prompt_mask, completion_ids, action_ma
 
     # all_logits[:, k] predicts the token at position k + 1.
     # target_ids has shape [batch, completion_length].
-    # TODO 2.3: BEGIN sequence_log_probs
     completion_logits = all_logits[
         :, prompt_length - 1 : prompt_length - 1 + completion_length, :
     ]
@@ -29,13 +28,12 @@ def sequence_log_probs(model, prompt_ids, prompt_mask, completion_ids, action_ma
         -1, target_ids.unsqueeze(-1)
     ).squeeze(-1)
     selected_log_probs = selected_log_probs.masked_fill(~valid_tokens, 0.0)
-    # TODO 2.3: END sequence_log_probs
 
     return selected_log_probs
 
 
 def _forward_full_sequence(model, prompt_ids, prompt_mask, completion_ids, action_mask):
-    """Provided model plumbing for :func:`sequence_log_probs`.
+    """Prepare a masked forward pass for :func:`sequence_log_probs`.
 
     Returns the model logits for ``prompt + completion``, the completion token
     IDs, and a Boolean mask selecting valid completion tokens. All returned
@@ -68,18 +66,20 @@ def _forward_full_sequence(model, prompt_ids, prompt_mask, completion_ids, actio
 
 def group_advantages(rewards: torch.Tensor, group_ids: torch.Tensor, eps: float = 1e-4) -> torch.Tensor:
     """Normalize rewards [B] within each prompt group using population std."""
-    # TODO 4.1: BEGIN group_advantages
     rewards = rewards.detach()
     group_ids = group_ids.to(rewards.device)
     advantages = torch.zeros_like(rewards)
     for group_id in group_ids.unique():
         members = group_ids == group_id
         group_rewards = rewards[members]
-        advantages[members] = (group_rewards - group_rewards.mean()) / (
+        normalized = (group_rewards - group_rewards.mean()) / (
             group_rewards.std(unbiased=False) + eps
         )
+        # The float32 mean of identical fractional rewards can differ by one ULP.
+        # Keep exact ties at zero without synchronizing the device with Python.
+        tied = (group_rewards == group_rewards[0]).all()
+        advantages[members] = torch.where(tied, 0.0, normalized)
     return advantages.detach()
-    # TODO 4.1: END group_advantages
 
 
 def grpo_loss(
@@ -97,14 +97,12 @@ def grpo_loss(
     cur = torch.where(mask, current_log_probs, zeros)
     old = torch.where(mask, old, zeros)
 
-    # TODO 4.2: BEGIN grpo_loss
     ratio = (cur - old).exp()
     advantage = advantages.detach().unsqueeze(-1)
     surrogate = ratio * advantage
     if clip_epsilon is not None:
         clipped_ratio = ratio.clamp(1.0 - clip_epsilon, 1.0 + clip_epsilon)
         surrogate = torch.minimum(surrogate, clipped_ratio * advantage)
-    # TODO 4.2: END grpo_loss
 
     if clip_epsilon is None:
         clip_frac = torch.zeros((), device=ratio.device)
@@ -124,7 +122,6 @@ def kl_penalty(current_log_probs, reference_log_probs, action_mask):
     This estimates KL(pi || pi_ref) for samples from pi; reused rollouts
     make it a surrogate after the first optimizer update. Reference is detached.
     """
-    # TODO 4.3: BEGIN kl_penalty
     mask = action_mask.to(dtype=torch.bool)
     # Mask before exponentiating so padding cannot overflow or affect gradients.
     zeros = torch.zeros_like(current_log_probs)
@@ -134,4 +131,3 @@ def kl_penalty(current_log_probs, reference_log_probs, action_mask):
     k3 = torch.expm1(difference) - difference
     counts = mask.sum(dim=1).clamp_min(1).to(k3.dtype)
     return (k3.sum(dim=1) / counts).mean()
-    # TODO 4.3: END kl_penalty

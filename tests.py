@@ -1,4 +1,4 @@
-"""Authoritative assignment checks: python tests.py."""
+"""Unit tests and end-to-end checks with a small in-memory policy."""
 import copy
 from types import SimpleNamespace
 import unittest
@@ -46,6 +46,15 @@ class GRPOTests(unittest.TestCase):
     def test_advantages(self):
         result = group_advantages(torch.tensor([1., 3., 5., 5.]), torch.tensor([0, 0, 1, 1]))
         torch.testing.assert_close(result, torch.tensor([-1 / 1.0001, 1 / 1.0001, 0., 0.]))
+
+    def test_identical_fractional_rewards_have_exactly_zero_advantage(self):
+        rewards = torch.tensor([0.3] * 16 + [0.1, 0.9], requires_grad=True)
+        groups = torch.tensor([0] * 16 + [1, 1])
+        result = group_advantages(rewards, groups)
+        self.assertFalse(result.requires_grad)
+        self.assertTrue(torch.equal(result[:16], torch.zeros(16)))
+        self.assertLess(result[16].item(), 0)
+        self.assertGreater(result[17].item(), 0)
 
     def test_eos_and_log_probs(self):
         ids = torch.tensor([[1, 2, 2], [0, 1, 2]])

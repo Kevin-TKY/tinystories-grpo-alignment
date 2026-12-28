@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="428" viewBox="0 0 980 428" role="img" aria-labelledby="title desc">
+<title id="title">How often does a story mention a bear?</title><desc id="desc">Counts out of 75 total stories and the subset of 25 with the held-out opener.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="980" height="428" rx="16" fill="#f6f9fc"/>
+<text x="32" y="46" font-size="26" fill="#132f43" font-weight="700" text-anchor="start">How often does a story mention a bear?</text>
+<text x="32" y="78" font-size="16" fill="#455f73" font-weight="400" text-anchor="start">Seed 17   /   25 completions per opener   /   Same evaluation prompts before and after training</text>
+<text x="32" y="128" font-size="17" fill="#455f73" font-weight="700" text-anchor="start">Policy</text>
+<text x="246" y="128" font-size="18" fill="#00766a" font-weight="700" text-anchor="start">All three openers</text>
+<text x="622" y="128" font-size="18" fill="#4256b5" font-weight="700" text-anchor="start">Held out · “Late one night”</text>
+<rect x="30" y="144" width="918" height="1" rx="4" fill="#cad9e6"/>
+<text x="32" y="182" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">Pretrained</text>
+<rect x="246" y="166" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="246" y="166" width="16.64" height="18" rx="4" fill="#00766a"/>
+<text x="473" y="182" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">6/75</text>
+<rect x="622" y="166" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="622" y="166" width="16.64" height="18" rx="4" fill="#4256b5"/>
+<text x="849" y="182" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">2/25</text>
+<text x="32" y="234" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">Sparse · clip</text>
+<rect x="246" y="218" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="246" y="218" width="152.533" height="18" rx="4" fill="#00766a"/>
+<text x="473" y="234" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">55/75</text>
+<rect x="622" y="218" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="622" y="218" width="66.56" height="18" rx="4" fill="#4256b5"/>
+<text x="849" y="234" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">8/25</text>
+<text x="32" y="286" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">Sparse · no clip</text>
+<rect x="246" y="270" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="246" y="270" width="152.533" height="18" rx="4" fill="#00766a"/>
+<text x="473" y="286" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">55/75</text>
+<rect x="622" y="270" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="622" y="270" width="91.52" height="18" rx="4" fill="#4256b5"/>
+<text x="849" y="286" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">11/25</text>
+<rect x="16" y="307" width="948" height="46" rx="8" fill="#deefed"/>
+<text x="32" y="338" font-size="19" fill="#132f43" font-weight="700" text-anchor="start">Dense · clip</text>
+<rect x="246" y="322" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="246" y="322" width="180.267" height="18" rx="4" fill="#00766a"/>
+<text x="473" y="338" font-size="19" fill="#132f43" font-weight="700" text-anchor="start">65/75</text>
+<rect x="622" y="322" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="622" y="322" width="166.4" height="18" rx="4" fill="#4256b5"/>
+<text x="849" y="338" font-size="19" fill="#132f43" font-weight="700" text-anchor="start">20/25</text>
+<text x="32" y="390" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">Dense · no clip</text>
+<rect x="246" y="374" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="246" y="374" width="110.933" height="18" rx="4" fill="#00766a"/>
+<text x="473" y="390" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">40/75</text>
+<rect x="622" y="374" width="208" height="18" rx="4" fill="#dde5ee"/>
+<rect x="622" y="374" width="83.2" height="18" rx="4" fill="#4256b5"/>
+<text x="849" y="390" font-size="19" fill="#132f43" font-weight="400" text-anchor="start">10/25</text>
+</g></svg>

@@ -1,7 +1,7 @@
 """Grouped rollout + GRPO training with optional ratio clipping.
 
-Clipping (``clip_epsilon``) is the regularization axis for the TA 2×2 grid.
-``kl_beta`` defaults to 0 so clipping is the only regularizer unless enabled.
+The grid varies ratio clipping and reward type. The reference KL penalty
+is logged with zero weight by default.
 """
 
 from __future__ import annotations
@@ -115,8 +115,6 @@ def _action_mask(completion_ids: torch.Tensor, eos_id: int, pad_id: int) -> torc
     return mask
 
 
-
-
 @dataclass
 class Rollout:
     prompts: list[str]
@@ -198,7 +196,6 @@ def generate_groups(
     )
 
 
-
 def grpo_step(policy, reference, optimizer, rollout, advantages, config):
     """Optimize one rollout for inner_epochs; old/reference log probs stay fixed.
 
@@ -231,9 +228,7 @@ def grpo_step(policy, reference, optimizer, rollout, advantages, config):
                 advantages[sl], clip_epsilon=config.clip_epsilon,
             )
             kl = kl_penalty(current, reference_log_probs[sl], rollout.action_mask[sl])
-            # TODO 4.4: BEGIN grpo_step
             loss = policy_loss + config.kl_beta * kl if config.kl_beta else policy_loss
-            # TODO 4.4: END grpo_step
             weight = (stop - start) / n
             (loss * weight).backward()
             for key, value in zip(metrics, (loss, policy_loss, kl, clip_fraction)):
@@ -295,7 +290,6 @@ def train_grpo(
         for i in range(config.prompts_per_update):
             batch_prompts.append(prompts[(start + i) % len(prompts)])
 
-        # TODO 5: BEGIN training_loop
         rollout = generate_groups(
             policy, tokenizer, batch_prompts,
             group_size=config.group_size,
@@ -310,7 +304,6 @@ def train_grpo(
         update_metrics = grpo_step(
             policy, reference, opt, rollout, advantages, config
         )
-        # TODO 5: END training_loop
 
         signal = float((advantages.abs() > 0).float().mean())
         if config.sample_every and (step + 1) % config.sample_every == 0:
