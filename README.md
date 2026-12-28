@@ -4,7 +4,7 @@
 
 Can a language model learn to write about bears when the prompt never mentions one? This project uses **Group Relative Policy Optimization (GRPO)** to fine-tune [TinyStories-33M](https://huggingface.co/roneneldan/TinyStories-33M). It compares a binary keyword reward with a graded semantic reward, each with and without policy ratio clipping.
 
-**With a semantic reward and clipping, the number of stories mentioning a bear rose from 6 to 65 out of 75** (8.0% to 86.7%). For “Late one night”, an opener excluded from training, the count rose from 2 to 20 out of 25. These results come from one training seed.
+Before and after fine-tuning, the model generated 25 stories for each of the same three opening phrases. **With a semantic reward and clipping, the number of stories mentioning a bear rose from 6 to 65 out of 75** (8.0% to 86.7%). For “Late one night”, an opener excluded from training, the count rose from 2 to 20 out of 25. These results come from one training seed.
 
 ![Seed 17. Sparse reward with and without clipping both reached 55 out of 75. Dense reward reached 65 with clipping and 40 without.](docs/assets/mentions.svg)
 
