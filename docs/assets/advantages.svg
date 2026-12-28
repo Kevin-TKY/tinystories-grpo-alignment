@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" role="img" aria-labelledby="title desc">
+<title id="title">How the same four stories give different learning signals</title><desc id="desc">Binary rewards tie at zero. Cosine scores vary, so group normalization produces positive and negative advantages.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="980" height="440" rx="16" fill="#f6f9fc"/>
+<text x="32" y="46" font-size="26" fill="#132f43" font-weight="700" text-anchor="start">How the same four stories give different learning signals</text>
+<text x="32" y="79" font-size="16" fill="#455f73" font-weight="400" text-anchor="start">“Once upon a time”   /   First four completions of draw 85   /   None contains bear or bears</text>
+<rect x="28" y="109" width="158" height="228" rx="10" fill="#e9eff5"/>
+<rect x="198" y="109" width="346" height="228" rx="10" fill="#e8edff"/>
+<rect x="556" y="109" width="396" height="228" rx="10" fill="#e0f3ef"/>
+<text x="107" y="146" font-size="19" fill="#132f43" font-weight="700" text-anchor="middle">Story</text>
+<text x="371" y="144" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">Sparse reward</text>
+<text x="754" y="144" font-size="20" fill="#00766a" font-weight="700" text-anchor="middle">Dense reward</text>
+<text x="280" y="176" font-size="16" fill="#455f73" font-weight="400" text-anchor="middle">Match</text>
+<text x="455" y="176" font-size="16" fill="#455f73" font-weight="400" text-anchor="middle">Advantage</text>
+<text x="648" y="176" font-size="16" fill="#455f73" font-weight="400" text-anchor="middle">Cosine</text>
+<text x="849" y="176" font-size="16" fill="#455f73" font-weight="400" text-anchor="middle">Advantage</text>
+<text x="107" y="211" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">A</text>
+<text x="280" y="211" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="455" y="211" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="648" y="211" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">0.138</text>
+<text x="849" y="211" font-size="20" fill="#a14420" font-weight="700" text-anchor="middle">-1.67</text>
+<text x="364" y="211" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="743" y="211" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="107" y="246" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">B</text>
+<text x="280" y="246" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="455" y="246" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="648" y="246" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">0.181</text>
+<text x="849" y="246" font-size="20" fill="#00766a" font-weight="700" text-anchor="middle">+0.31</text>
+<text x="364" y="246" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="743" y="246" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="107" y="281" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">C</text>
+<text x="280" y="281" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="455" y="281" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="648" y="281" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">0.184</text>
+<text x="849" y="281" font-size="20" fill="#00766a" font-weight="700" text-anchor="middle">+0.43</text>
+<text x="364" y="281" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="743" y="281" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="107" y="316" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">D</text>
+<text x="280" y="316" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="455" y="316" font-size="20" fill="#4256b5" font-weight="700" text-anchor="middle">0</text>
+<text x="648" y="316" font-size="20" fill="#132f43" font-weight="700" text-anchor="middle">0.195</text>
+<text x="849" y="316" font-size="20" fill="#00766a" font-weight="700" text-anchor="middle">+0.94</text>
+<text x="364" y="316" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="743" y="316" font-size="21" fill="#455f73" font-weight="400" text-anchor="middle">→</text>
+<text x="371" y="374" font-size="18" fill="#4256b5" font-weight="700" text-anchor="middle">All four scores tie</text>
+<text x="754" y="374" font-size="18" fill="#00766a" font-weight="700" text-anchor="middle">Scores differ within the group</text>
+<text x="32" y="417" font-size="16" fill="#455f73" font-weight="400" text-anchor="start">Advantages are computed before rounding. Training uses groups of 16.</text>
+</g></svg>
